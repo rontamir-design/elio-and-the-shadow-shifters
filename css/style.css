@@ -239,6 +239,7 @@ footer.site-footer{position:relative;padding:40px 5%;background:#070919;color:va
   .chapter-article{padding:36px 24px 44px}
   .two-col-inner,.hero-inner{gap:28px}
   .hero-art{display:none}
+  .two-col-inner img.cover{width:calc(100% + 10%);max-width:calc(100% + 10%);margin:0 -5%;border-radius:0}
 }
 
 /* ---------- town map ---------- */

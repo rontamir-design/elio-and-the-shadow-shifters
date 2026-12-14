@@ -238,6 +238,7 @@ footer.site-footer{position:relative;padding:40px 5%;background:#070919;color:va
 @media (max-width:760px){
   .chapter-article{padding:36px 24px 44px}
   .two-col-inner,.hero-inner{gap:28px}
+  .hero-art{display:none}
 }
 
 /* ---------- town map ---------- */

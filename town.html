@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightfort — Town Map — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 50% 30%,#1d1440 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner">
+<a class="back-link" href="index.html">&larr; Back to the homepage</a>
+<div class="page-title">
+<h1>Brightfort</h1>
+<p>A hidden city that lies in the shadow of our world. Tap a place on the map to visit.</p>
+</div>
+<div class="town-map-wrap">
+<div class="town-map">
+<div class="town-map-frame">
+<svg viewBox="0 0 100 69" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<path d="M48 38 C 48 28, 50 22, 50 15" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<path d="M48 38 C 40 36, 30 30, 24 24" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<path d="M48 38 C 42 40, 34 42, 30 43" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<path d="M48 38 C 56 40, 62 42, 66 44" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<path d="M66 44 C 74 48, 82 52, 98 60" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<path d="M30 43 C 24 42, 17 41, 10 40" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<path d="M48 38 C 60 31, 72 23, 84 16" fill="none" stroke="#c9a45a" stroke-width="1.1" stroke-dasharray="2 1.4"></path>
+<circle cx="48" cy="38" r="5.5" fill="rgba(242,193,78,.12)" stroke="#c9a45a" stroke-width=".5"></circle>
+<path d="M8 8 l2 4 l2 -3 l2 4 l2 -5 l2 6" fill="none" stroke="#2c3b2c" stroke-width="1"></path>
+<path d="M78 10 l2 4 l2 -3 l2 4 l2 -5 l2 6" fill="none" stroke="#2c3b2c" stroke-width="1"></path>
+</svg>
+<div data-town-pins></div>
+<p class="map-caption">Sketch map &mdash; not to scale [artwork to come]</p>
+</div>
+</div>
+<div class="town-info" data-town-info>
+<p class="kind" data-info-kind></p>
+<h2 data-info-name></h2>
+<p data-info-blurb></p>
+<a data-info-link class="btn btn-gold" style="align-self:flex-start" hidden></a>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/town.js"></script>
+</body>
+</html>

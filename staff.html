@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft Your Staff — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 60% 40%,#2a1a10 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner">
+<a class="back-link" href="index.html">&larr; Back to the homepage</a>
+<div class="page-title">
+<h1>Craft Your Staff</h1>
+<p>Every Talonnor makes their own staff from a branch. Choose yours, then hand it to Staff Master Quillon for inspection.</p>
+</div>
+<div class="staff-wrap">
+<div class="staff-form">
+<div data-staff-groups></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button class="btn btn-gold" type="button" data-inspect>Show Master Quillon</button>
+<button class="btn btn-muted" type="button" data-surprise>Surprise me</button>
+</div>
+<div class="verdict-box" data-verdict-box hidden>
+<p style="margin:0;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#e0a0c0">Master Quillon examines it slowly&hellip;</p>
+<p style="margin:0;font-size:17px;line-height:1.6" data-verdict-text></p>
+</div>
+</div>
+<div class="staff-preview">
+<div class="staff-stage">
+<svg class="staff-svg" viewBox="0 0 120 600" width="200" height="560" role="img" data-staff-svg>
+<defs><linearGradient id="wood" x1="0" x2="1">
+<stop offset="0" stop-color="#4a2d16" data-stop-dark></stop>
+<stop offset=".45" stop-color="#8a5a32" data-stop-light></stop>
+<stop offset="1" stop-color="#4a2d16" data-stop-dark2></stop>
+</linearGradient></defs>
+<rect x="48" width="24" rx="12" fill="url(#wood)" data-staff-rect></rect>
+<path fill="none" stroke-width="2" stroke-linecap="round" data-staff-knots></path>
+<rect x="45" width="30" height="12" rx="4" data-band1></rect>
+<rect x="45" width="30" height="12" rx="4" data-band2></rect>
+<g data-carve-g><path fill="rgba(255,224,138,.35)" stroke="#ffe08a" stroke-width="1.6" stroke-linejoin="round" data-carve-path></path></g>
+</svg>
+</div>
+</div>
+</div>
+<p class="placeholder-note">[Woods, carvings and Master Quillon's lines are placeholders for Ron to adjust.]</p>
+</div>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/staff.js"></script>
+</body>
+</html>

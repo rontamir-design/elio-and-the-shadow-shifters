@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes of the Second Library — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 50% 30%,#2b1d0e 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner narrow">
+<a class="back-link" href="index.html">&larr; Back to the homepage</a>
+<div class="cipher-head">
+<div class="page-title" style="max-width:700px">
+<h1>Codes of the Second Library</h1>
+<p>Valeria Griselle has hidden three messages among the shelves. Crack them all to prove you are a true Talonnor.</p>
+</div>
+<span class="cipher-score" data-solved-count>Solved 0 / 3</span>
+</div>
+
+<div class="cipher-box">
+<h2>1. The Shifting Code</h2>
+<p>Every letter has slid along the alphabet. Turn the dial until the message makes sense.</p>
+<p class="code-text" data-coded1></p>
+<label for="shift">Shift the letters back by: <span data-shift-val>0</span></label>
+<input id="shift" type="range" min="0" max="25" value="0" data-shift-range>
+<p class="code-decoded" data-decoded1></p>
+</div>
+
+<div class="cipher-box">
+<h2>2. The Number Code</h2>
+<p>A = 1, B = 2, C = 3&hellip; all the way to Z = 26. Words are split by slashes.</p>
+<p class="code-text">13-5-5-20 / 9-14 / 20-8-5 / 1-21-18-15-18-15-15-13</p>
+<div class="code-input-row">
+<label for="ans2">Your answer</label>
+<input id="ans2" type="text" autocomplete="off" data-ans2>
+<span data-status2></span>
+</div>
+</div>
+
+<div class="cipher-box">
+<h2>3. The Mirror Message</h2>
+<p>Someone wrote this one backwards. Read it the right way round.</p>
+<p class="code-text">FLEHS DNOCES EHT REDNU KOOL</p>
+<div class="code-input-row">
+<label for="ans3">Your answer</label>
+<input id="ans3" type="text" autocomplete="off" data-ans3>
+<span data-status3></span>
+</div>
+</div>
+
+<div class="cipher-win" data-win-box hidden>
+<strong>All three codes cracked!</strong>
+Valeria Griselle nods approvingly. &ldquo;Not many find the second shelf.&rdquo; [Reward or next clue here]
+</div>
+<p class="placeholder-note">[Puzzle messages are placeholders &mdash; Ron can swap in lines tied to the story.]</p>
+</div>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/cipher.js"></script>
+</body>
+</html>

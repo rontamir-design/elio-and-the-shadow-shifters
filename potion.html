@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Wing Potion Lab — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 50% 35%,#14321f 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner">
+<a class="back-link" href="index.html">&larr; Back to the homepage</a>
+<div class="page-title">
+<h1>The Greenhouse Wing Potion Lab</h1>
+<p>Your task: brew an <strong>Anti-Paralysis Potion</strong>. Drag up to three ingredients into the cauldron (or tap them), then stir. Choose wisely &mdash; some mixtures go&hellip; differently.</p>
+</div>
+<div class="potion-wrap">
+<div class="ingredients" data-ingredients></div>
+<div class="cauldron-col">
+<div class="cauldron" data-cauldron>
+<div class="cauldron-body" aria-hidden="true"></div>
+<div class="cauldron-liquid" data-liquid aria-hidden="true"></div>
+<div class="cauldron-rim" aria-hidden="true"></div>
+<div data-bubbles></div>
+<p class="drop-hint" data-drop-hint>Drop ingredients here</p>
+</div>
+<div class="inpot" data-inpot></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+<button class="btn btn-gold" type="button" data-brew>Stir &amp; brew</button>
+<button class="btn btn-muted" type="button" data-empty>Empty the cauldron</button>
+<button class="btn btn-muted" type="button" style="border-color:#5c9e3a" data-hint>Hint</button>
+</div>
+<div class="potion-msg" data-potion-msg hidden></div>
+</div>
+</div>
+<p class="placeholder-note">[Mockup recipe: Cirumcap + Icespar + Moonwater. Ron to set the real ingredients.]</p>
+</div>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/potion.js"></script>
+</body>
+</html>

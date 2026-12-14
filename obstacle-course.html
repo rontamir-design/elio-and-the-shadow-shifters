@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Obstacle Course — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 50% 30%,#1d1440 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner">
+<a class="back-link" href="index.html">&larr; Back to the homepage</a>
+<div class="page-title">
+<h1>The Obstacle Course</h1>
+<p>Eight obstacles. Nine Selenites of different colors. A finish line waiting at the end of the field. Click, tap or press Space to jump &mdash; some Selenites float high!</p>
+</div>
+<div class="ocourse-hud">
+<div class="gem-hud" aria-label="Selenites collected">
+<span style="font-size:15px;font-weight:700;margin-right:6px">Selenites</span>
+<span data-gem-dots></span>
+<span style="font-size:15px;font-weight:700;margin-left:6px"><span data-got>0</span>/9</span>
+</div>
+<span style="font-size:15px;font-weight:700">Obstacles cleared: <span data-cleared>0</span>/8 &middot; Time: <span data-time>0.0</span>s</span>
+</div>
+<button class="ocourse-field" type="button" data-field aria-label="Jump">
+<div aria-hidden="true" data-hills style="position:absolute;left:0;right:0;top:52%;height:30%;background:radial-gradient(ellipse 18% 60% at 10% 100%,#1c2240 99%,transparent),radial-gradient(ellipse 22% 70% at 45% 100%,#1c2240 99%,transparent),radial-gradient(ellipse 20% 55% at 80% 100%,#1c2240 99%,transparent);background-size:1000px 100%;background-repeat:repeat-x"></div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:81.8%;height:2px;background:rgba(160,220,120,.35)"></div>
+<div data-items></div>
+<div data-finish hidden class="finish-line">
+<div style="position:absolute;left:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,#f4efe6,#b9b3d6);border-radius:3px"></div>
+<div style="position:absolute;right:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,#f4efe6,#b9b3d6);border-radius:3px"></div>
+<div style="position:absolute;left:7%;right:7%;top:4%;height:26%;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#f4efe6 0 25%, #1a1a2e 0 50%) 0 0/14px 14px;border-radius:2px;box-shadow:0 0 24px rgba(242,193,78,.45)"><span style="background:#e0407a;color:#fff;font-weight:700;font-size:clamp(10px,1.6vw,16px);padding:2px 8px;border-radius:4px;letter-spacing:2px">FINISH</span></div>
+<div style="position:absolute;left:7%;right:7%;bottom:0;height:3px;background:#f2c14e"></div>
+</div>
+<img class="ocourse-player" src="images/elio-staff.webp" alt="" data-player>
+<div class="ocourse-overlay" data-overlay>
+<span class="title" data-ov-title>Ready, Talonnor?</span>
+<span class="txt" data-ov-text>Jump over logs and rocks. Collect every Selenite you can, then race across the finish line.</span>
+<span class="btn btn-gold" data-ov-button>Start the course</span>
+</div>
+<span class="ocourse-bonk" data-bonk hidden>Oof! +2s</span>
+</button>
+<p class="placeholder-note">[Mockup game &mdash; obstacles and the finish line are simple shapes until real art arrives.]</p>
+</div>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/obstacle.js"></script>
+</body>
+</html>

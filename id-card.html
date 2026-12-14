@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Talonnor ID Card — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>@media print{body *{visibility:hidden}.idcard,.idcard *{visibility:visible}.idcard{position:fixed;inset:0;margin:auto}.noprint{display:none !important}}</style>
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 60% 40%,#2a1240 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner">
+<a class="back-link noprint" href="index.html">&larr; Back to the homepage</a>
+<div class="page-title noprint">
+<h1>Your Talonnor ID Card</h1>
+<p>Every Shadow Shifter in training carries one. Fill it in, then print it out.</p>
+</div>
+<div class="idcard-wrap">
+<form class="idcard-form noprint" data-idcard-form>
+<div>
+<label for="nick">Your Talonnor nickname</label>
+<div class="idcard-hint" style="margin-bottom:6px">Use a made-up nickname &mdash; never your real name.</div>
+<input id="nick" type="text" maxlength="16" autocomplete="off" data-nick>
+</div>
+<fieldset class="staff-group">
+<legend>Your Shadow Beast</legend>
+<div class="beast-pick-row" data-beast-picks></div>
+</fieldset>
+<div>
+<label for="wing">Favorite wing</label>
+<select id="wing" data-wing-select>
+<option value="Prime Wing">Prime Wing</option>
+<option value="Shadows Wing" selected>Shadows Wing</option>
+<option value="Meditation Wing">Meditation Wing</option>
+<option value="Greenhouse Wing">Greenhouse Wing</option>
+<option value="Research Wing">Research Wing</option>
+</select>
+</div>
+<div>
+<label for="wood">Staff wood</label>
+<select id="wood" data-wood-select>
+<option value="Oak" selected>Oak</option>
+<option value="Willow">Willow</option>
+<option value="Ash">Ash</option>
+<option value="Blackthorn">Blackthorn</option>
+</select>
+</div>
+<button type="button" class="btn btn-gold" style="align-self:flex-start" data-print-btn>Print my card</button>
+</form>
+<div class="idcard-preview-col">
+<div class="idcard">
+<div class="idcard-top">
+<span class="honeycomb-label">The Honeycomb</span>
+<span class="idlabel">Talonnor ID</span>
+</div>
+<div class="idcard-mid">
+<div class="idcard-photo"><img data-beast-img src="images/pegasus.webp" alt=""></div>
+<div class="idcard-fields">
+<span class="label">Name</span>
+<span class="name" data-nick-shown>Your nickname</span>
+<span class="role">Shadow Shifter in training</span>
+<span class="meta">Shadow Beast: <span data-beast-name>Pegasus</span> &middot; <span data-wing-shown>Shadows Wing</span></span>
+<span class="meta">Staff: <span data-wood-shown>Oak</span></span>
+</div>
+</div>
+<div class="idcard-bottom">
+<span>No. <span data-id-no>TAL-1007</span></span>
+<span>Shifters' Point &middot; Brightfort</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="site-footer noprint">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/idcard.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dodge Inspector Vermingham — Elio and the Shadow Shifters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:radial-gradient(ellipse 70% 60% at 50% 30%,#241a3a 0%,#0a0d24 75%)">
+<div class="page-wrap">
+<div class="page-inner narrow">
+<a class="back-link" href="index.html">&larr; Back to the homepage</a>
+<div class="page-title">
+<h1>Dodge Inspector Vermingham</h1>
+<p>It's long past curfew. Sneak back to your dorm room without stepping into the Inspector's lantern light. Statues block his view &mdash; use them.</p>
+</div>
+<div class="dodge-wrap">
+<div class="dodge-col">
+<div class="dodge-stats">
+<span>Caught: <span data-caught>0</span></span><span>Moves: <span data-moves>0</span></span>
+</div>
+<button class="dodge-board" type="button" data-board aria-label="Hallway &mdash; use arrow keys to move">
+<div class="dodge-grid" data-grid></div>
+<div class="dodge-overlay" data-overlay>
+<span style="font-family:'Mystery Quest',serif;font-size:clamp(26px,4.6vw,44px);color:var(--gold)" data-ov-title>Lights out!</span>
+<span style="font-size:clamp(16px,2.3vw,20px);max-width:560px;line-height:1.5" data-ov-text>Get from the bottom-left corner to your dorm room door at the top right. The Inspector walks his rounds with a lantern &mdash; stay out of its light.</span>
+<span class="btn btn-gold" style="margin-top:6px" data-ov-button>Start sneaking</span>
+</div>
+</button>
+<p style="margin:0;font-size:17px;font-weight:700;color:#ffcf6a" data-flash hidden></p>
+</div>
+<div class="dodge-side">
+<p style="margin:0;font-size:15px;text-align:center;color:var(--muted)">Move with the arrows below, or click the hallway and use your keyboard's arrow keys.</p>
+<div class="dodge-arrows">
+<span></span>
+<button class="arrow-btn" type="button" aria-label="Move up" data-up><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 15 L12 9 L18 15"></path></svg></button>
+<span></span>
+<button class="arrow-btn" type="button" aria-label="Move left" data-left><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 6 L9 12 L15 18"></path></svg></button>
+<span></span>
+<button class="arrow-btn" type="button" aria-label="Move right" data-right><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 6 L15 12 L9 18"></path></svg></button>
+<span></span>
+<button class="arrow-btn" type="button" aria-label="Move down" data-down><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"></path></svg></button>
+<span></span>
+</div>
+<div class="dodge-legend">
+<span><span class="sw" style="background:#6b4f1c;border-radius:3px"></span> Lantern light &mdash; don't step in it</span>
+<span><span class="sw" style="background:#3a3f5c;border-radius:50%"></span> Statue &mdash; blocks his view</span>
+<span><span class="sw" style="background:#e6b23e;border-radius:3px"></span> Your dorm room</span>
+</div>
+</div>
+</div>
+<p class="placeholder-note">[Inspector's lines are placeholders for Ron to rewrite in his voice.]</p>
+</div>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 2026 Ron Tamir &middot; Elio and the Shadow Shifters</span>
+</footer>
+
+<script src="js/dodge.js"></script>
+</body>
+</html>

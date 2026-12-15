@@ -56,13 +56,58 @@ button{font-family:inherit}
 @keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 @keyframes spin45{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.15)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.6)}50%{box-shadow:0 0 0 10px rgba(242,193,78,0)}}
+@keyframes flyPath1{0%{left:-14%;top:22%}12%{left:8%;top:8%}24%{left:26%;top:32%}38%{left:46%;top:10%}50%{left:62%;top:34%}64%{left:78%;top:6%}80%{left:94%;top:26%}100%{left:114%;top:14%}}
+@keyframes flyPath2{0%{left:-16%;top:55%}15%{left:10%;top:70%}30%{left:28%;top:46%}46%{left:48%;top:66%}60%{left:66%;top:42%}75%{left:84%;top:62%}100%{left:116%;top:48%}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
+@keyframes revealFade{from{opacity:0}to{opacity:1}}
+@keyframes lineDraw{to{stroke-dashoffset:0}}
+@keyframes popIn{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes bump{0%,100%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(.95)}75%{transform:scale(1.12)}}
+@keyframes sparkOut{0%{opacity:0;transform:scale(.3) rotate(0deg)}40%{opacity:1;transform:scale(1.25) rotate(20deg)}100%{opacity:0;transform:scale(1.6) rotate(55deg)}}
 
 .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
 .ember{position:absolute;bottom:6%;width:5px;height:5px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff8a2b;animation:rise 6s linear infinite}
 
-body.calm .anim,body.calm .star,body.calm .ember,body.calm .hexbtn,body.calm .blob,body.calm .reveal-anim{animation:none!important}
+/* ---------- divider flyers (small bird/dragon silhouettes crossing the skyline bands) ---------- */
+.flyer{position:absolute}
+.flyer.p1{animation:flyPath1 linear infinite}
+.flyer.p2{animation:flyPath2 linear infinite}
+.flyer .wing{animation:flap .5s ease-in-out infinite}
+
+/* ---------- scroll-in reveal (opacity-only: never touches transform, so it can't fight .liftcard's hover) ---------- */
+@supports (animation-timeline: view()){
+  .sreveal{opacity:0;animation:revealFade linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  body.calm .sreveal{opacity:1!important;animation:none!important}
+}
+@media (prefers-reduced-motion:reduce){.sreveal{opacity:1!important;animation:none!important}}
+
+/* ---------- hover lift (cards + buttons) ---------- */
+.liftcard{transition:transform .25s ease,box-shadow .25s ease}
+.liftcard:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.liftbtn{transition:transform .2s ease,box-shadow .2s ease}
+.liftbtn:hover{transform:translateY(-2px) scale(1.03)}
+body.calm .liftcard,body.calm .liftbtn{transition:none!important}
+@media (prefers-reduced-motion:reduce){.liftcard,.liftbtn{transition:none!important}}
+
+/* ---------- hero one-time entrance ---------- */
+.herofade{animation:fadeUp .9s ease-out both}
+
+/* ---------- hero constellation draw-in ---------- */
+.constline{stroke-dasharray:345;stroke-dashoffset:345;animation:lineDraw 1.3s linear .15s forwards}
+.conststar{opacity:0;animation:popIn .45s ease-out forwards}
+
+/* ---------- hidden-symbol sparkle + counter bump ---------- */
+[data-symbol-btn]{position:relative}
+[data-symbol-btn].spark-now::after{content:'\2726';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;pointer-events:none;animation:sparkOut .75s ease-out}
+.symbol-badge.spark-now{animation:bump .5s ease}
+
+body.calm .anim,body.calm .anim *,body.calm .star,body.calm .ember,body.calm .hexbtn,body.calm .blob,body.calm .reveal-anim,body.calm .constline,body.calm .conststar,body.calm .herofade,body.calm [data-symbol-btn].spark-now::after,body.calm .symbol-badge.spark-now{animation:none!important}
+body.calm .constline{stroke-dashoffset:0!important}
+body.calm .conststar{opacity:1!important}
 @media (prefers-reduced-motion:reduce){
-  .anim,.star,.ember,.hexbtn,.blob,.reveal-anim{animation:none!important}
+  .anim,.anim *,.star,.ember,.hexbtn,.blob,.reveal-anim,.constline,.conststar,.herofade,[data-symbol-btn].spark-now::after,.symbol-badge.spark-now{animation:none!important}
+  .constline{stroke-dashoffset:0!important}
+  .conststar{opacity:1!important}
 }
 
 /* ---------- nav ---------- */
@@ -166,7 +211,7 @@ a.back-link{display:inline-block;font-size:16px;font-weight:700}
 /* ---------- shadow beast quiz ---------- */
 .beast-section{padding:64px 5%;background:radial-gradient(ellipse 50% 45% at 50% 55%,rgba(242,193,78,.10),transparent 70%),radial-gradient(ellipse 75% 60% at 50% 50%,#161b42 0%,#0b0e26 100%)}
 .beast-inner{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:30px;align-items:center;text-align:center}
-.quiz-box{width:100%;max-width:720px;padding:32px;border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(224,64,122,.45);display:flex;flex-direction:column;gap:20px}
+.quiz-box{width:100%;max-width:720px;padding:32px;border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(224,64,122,.45);display:flex;flex-direction:column;gap:20px;transition:border-color .6s ease}
 .quiz-label{margin:0;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#e0a0c0;font-weight:700}
 .quiz-q{margin:0;font-size:22px;font-weight:700;line-height:1.35;text-align:left}
 .quiz-opts{display:flex;flex-direction:column;gap:12px}

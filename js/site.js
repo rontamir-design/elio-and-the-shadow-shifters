@@ -72,6 +72,16 @@
         : 'Psst… three ⟡ symbols are hidden on this page.';
     }
   }
+  function sparkle(el){
+    el.classList.add('spark-now');
+    clearTimeout(el._sparkT);
+    el._sparkT=setTimeout(function(){ el.classList.remove('spark-now'); },850);
+    document.querySelectorAll('[data-symbol-badge]').forEach(function(badge){
+      badge.classList.add('spark-now');
+      clearTimeout(badge._sparkT);
+      badge._sparkT=setTimeout(function(){ badge.classList.remove('spark-now'); },850);
+    });
+  }
   function initSymbols(){
     var found=getFound();
     updateBadges(found);
@@ -82,6 +92,7 @@
           found[key]=true;
           setFound(found);
           updateBadges(found);
+          sparkle(el);
           if(countFound(found)===SYMS.length){
             var secret=document.querySelector('[data-secret-unlock]');
             if(secret){ secret.scrollIntoView({behavior:'smooth',block:'center'}); }

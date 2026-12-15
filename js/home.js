@@ -141,9 +141,14 @@ function initBeastQuiz(){
     if(step < 3){ renderQuiz(); }
     else { renderChamber(); }
   }
+  var BEAST_COLOR = {pegasus:'rgba(150,200,255,.55)',phoenix:'rgba(255,138,74,.55)',dragon:'rgba(47,154,76,.55)',griffin:'rgba(230,169,46,.55)'};
   function renderQuiz(){
     var q = BEAST_Q[step];
-    var html = '<div class="quiz-box">' +
+    var tally = {}, best = null, bestN = -1;
+    picks.forEach(function(p){ tally[p] = (tally[p]||0)+1; });
+    Object.keys(tally).forEach(function(k){ if(tally[k] > bestN){ bestN = tally[k]; best = k; } });
+    var borderColor = best ? BEAST_COLOR[best] : 'rgba(224,64,122,.45)';
+    var html = '<div class="quiz-box" style="border-color:' + borderColor + '">' +
       '<p class="quiz-label">Question ' + (step+1) + ' of 3</p>' +
       '<p class="quiz-q"></p>' +
       '<div class="quiz-opts"></div></div>';
@@ -268,8 +273,8 @@ function initBeastQuiz(){
           '<p style="margin:0;font-size:17px;line-height:1.6">' + b.blurb + '</p>' +
           '<p style="margin:0;font-size:16px;line-height:1.6;font-style:italic;color:var(--lav)">“Your beast will be small now, but as your skills improve, it will grow with them.”</p>' +
           '<div style="display:flex;flex-wrap:wrap;gap:12px">' +
-            '<button class="btn btn-outline" type="button" data-restart>Try again</button>' +
-            '<a class="btn btn-gold" href="id-card.html">Make my Talonnor card</a>' +
+            '<button class="btn btn-outline liftbtn" type="button" data-restart>Try again</button>' +
+            '<a class="btn btn-gold liftbtn" href="id-card.html">Make my Talonnor card</a>' +
           '</div>' +
         '</div>' +
       '</div>';

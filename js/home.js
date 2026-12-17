@@ -71,9 +71,9 @@ var WINGS = [
     blurb:'Mahogany posts and wind chimes singing in the breeze. In meditation hall number eight, on soft white mats among candles and sweet incense, Instructor Heddwyn teaches first-years the three words every Shifter lives by: Clarity! Decisiveness! Discipline!' },
   { id:'greenhouse', left:50, top:83, bg:'linear-gradient(160deg,#5fd3b4 0%,#1b6f66 100%)', short:'Greenhouse', name:'The Greenhouse Wing',
     blurb:'A glass hall several stories high, full of bushes, ivies and carnivorous plants. Keep your arms to yourself near the Grand Dionaea Musciputa! Staff Master Quillon trains first-years here, and one level up is the advanced combat dojo. Rare herbs grow here too, like the Cirumcap, prized for healing nerves and muscles. Try brewing in the Potion Lab below.' },
-  { id:'research', left:21, top:67, bg:'linear-gradient(115deg,#8c95a8 0%,#eef2f9 30%,#8d95a8 45%,#dde3ee 65%,#7a8296 100%)', ink:'#1c2033', short:'Research', name:'The Research Wing',
+  { id:'research', left:21, top:67, bg:'linear-gradient(115deg,#4f5e96 0%,#d7ddf7 30%,#52619c 45%,#c0cbf2 65%,#404f87 100%)', ink:'#1c2033', short:'Research', name:'The Research Wing',
     blurb:'Halls of mirrors that stretch and shrink your reflection, classrooms buried in papers and teetering telescopes, and the inventors of the Honeycomb’s see-through walls. At the very top is the Second Library of Light, where the books write themselves. And perhaps a secret lab or two…' },
-  { id:'sixth', left:21, top:33, bg:'linear-gradient(180deg,#5b5e6c 0%,#3a3d49 100%)', ink:'#c3c6d3', short:'Sixth (locked)', name:'The Sixth Wing', locked:true,
+  { id:'sixth', left:21, top:33, bg:'linear-gradient(180deg,#4a4138 0%,#231e19 100%)', ink:'#c9c2b5', short:'Sixth (locked)', name:'The Sixth Wing', locked:true,
     blurb:'Pale, bare gray walls and doors that stay closed. First-years aren’t allowed inside, and nobody will say what lies behind them… yet.' },
   { id:'hub', left:50, top:50, bg:'radial-gradient(circle at 50% 45%,#5c9e3a,#2f6a23 55%,#173f15)', short:'The Field', name:'The Field',
     blurb:'At the heart of the Honeycomb lies a great hexagonal field, its grass the darkest green you’ve ever seen. Shadow practice happens here, and on the longest winter nights the older Talonnors cast their Shadow Beasts together under the moon. Tap any wing to step inside.' }
@@ -89,10 +89,10 @@ function buildHoneycomb(){
     cell.style.left = w.left + '%';
     cell.style.top = w.top + '%';
     var btn = document.createElement('button');
-    btn.className = 'hexbtn' + (w.id === 'hub' ? ' selected' : '');
+    btn.className = 'hexbtn';
     btn.type = 'button';
     btn.setAttribute('data-wing-btn', w.id);
-    btn.setAttribute('aria-pressed', w.id === 'hub' ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', 'false');
     btn.style.background = w.bg;
     if(w.ink){ btn.style.color = w.ink; btn.style.textShadow = 'none'; }
     if(w.locked){ btn.classList.add('sixth-locked'); cell.classList.add('cell-locked'); }

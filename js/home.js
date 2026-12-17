@@ -105,7 +105,7 @@ function buildHoneycomb(){
     btn.setAttribute('aria-pressed', w.id === 'hub' ? 'true' : 'false');
     btn.style.background = w.bg;
     if(w.ink){ btn.style.color = w.ink; btn.style.textShadow = 'none'; }
-    if(w.locked){ btn.classList.add('sixth-locked'); }
+    if(w.locked){ btn.classList.add('sixth-locked'); cell.classList.add('cell-locked'); }
     btn.innerHTML = (WING_SVG[w.id] || '') + '<span class="lbl">' + w.short + '</span>';
     btn.addEventListener('click', function(){
       board.querySelectorAll('.hexbtn').forEach(function(b){ b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); });

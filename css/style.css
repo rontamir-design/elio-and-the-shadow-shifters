@@ -53,6 +53,7 @@ button{font-family:inherit}
 .anim.drift{animation:drift 12s ease-in-out infinite}
 .anim.fog{animation:fog 9s ease-in-out infinite}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes cellShake{0%,100%{transform:translate(-50%,-50%) translateX(0)}25%{transform:translate(-50%,-50%) translateX(-4px)}75%{transform:translate(-50%,-50%) translateX(4px)}}
 @keyframes boom{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes shiver{0%,100%{transform:skewX(0)}25%{transform:skewX(-12deg)}75%{transform:skewX(12deg)}}
 @keyframes blobRise{0%{transform:translateX(-50%) scale(1,1);opacity:.9}45%{transform:translateX(-50%) translateY(-60%) scale(1.15,3.4);opacity:.95}100%{transform:translateX(-50%) translateY(-160%) scale(1.7,5);opacity:0}}
@@ -107,11 +108,11 @@ body.calm .liftcard,body.calm .liftbtn,body.calm .hexbtn,body.calm .trapL,body.c
 [data-symbol-btn].spark-now::after{content:'\2726';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;pointer-events:none;animation:sparkOut .75s ease-out}
 .symbol-badge.spark-now{animation:bump .5s ease}
 
-body.calm .anim,body.calm .anim *,body.calm .star,body.calm .ember,body.calm .hexbtn,body.calm .blob,body.calm .reveal-anim,body.calm .constline,body.calm .conststar,body.calm .herofade,body.calm [data-symbol-btn].spark-now::after,body.calm .symbol-badge.spark-now{animation:none!important}
+body.calm .anim,body.calm .anim *,body.calm .star,body.calm .ember,body.calm .hexbtn,body.calm .cell-locked,body.calm .blob,body.calm .reveal-anim,body.calm .constline,body.calm .conststar,body.calm .herofade,body.calm [data-symbol-btn].spark-now::after,body.calm .symbol-badge.spark-now{animation:none!important}
 body.calm .constline{stroke-dashoffset:0!important}
 body.calm .conststar{opacity:1!important}
 @media (prefers-reduced-motion:reduce){
-  .anim,.anim *,.star,.ember,.hexbtn,.blob,.reveal-anim,.constline,.conststar,.herofade,[data-symbol-btn].spark-now::after,.symbol-badge.spark-now{animation:none!important}
+  .anim,.anim *,.star,.ember,.hexbtn,.cell-locked,.blob,.reveal-anim,.constline,.conststar,.herofade,[data-symbol-btn].spark-now::after,.symbol-badge.spark-now{animation:none!important}
   .constline{stroke-dashoffset:0!important}
   .conststar{opacity:1!important}
 }
@@ -209,7 +210,7 @@ a.back-link{display:inline-block;font-size:16px;font-weight:700}
 .hexbtn span.lbl{background:rgba(0,0,0,0);transition:background .2s ease}
 .hexbtn.selected span.lbl{background:rgba(244,239,230,.95);color:#1a0f05;padding:3px 10px;border-radius:999px;text-shadow:none}
 .hexbtn.sixth-locked{filter:brightness(.82)}
-.hexbtn.sixth-locked:hover{animation:shake .45s ease-in-out 2}
+.hexcell.cell-locked:hover{animation:cellShake .45s ease-in-out 2}
 .trapL,.trapR{transform-box:fill-box;transition:transform .25s ease}
 .trapL{transform-origin:100% 100%}
 .trapR{transform-origin:0% 100%}

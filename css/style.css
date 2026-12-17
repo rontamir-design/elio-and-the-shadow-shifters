@@ -46,11 +46,8 @@ button{font-family:inherit}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,240,220,.35))}50%{filter:drop-shadow(0 0 26px rgba(255,240,220,.75))}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @keyframes flick{0%,100%{opacity:1}40%{opacity:.45}70%{opacity:.85}}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-1px)}}
 @keyframes fog{0%,100%{opacity:.6;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
-.anim.sway{animation:sway 3s ease-in-out infinite}
 .anim.flick{animation:flick 2.2s ease-in-out infinite}
-.anim.drift{animation:drift 12s ease-in-out infinite}
 .anim.fog{animation:fog 9s ease-in-out infinite}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes cellShake{0%,100%{transform:translate(-50%,-50%) translateX(0)}25%{transform:translate(-50%,-50%) translateX(-4px)}75%{transform:translate(-50%,-50%) translateX(4px)}}
@@ -93,8 +90,8 @@ button{font-family:inherit}
 .liftcard:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .liftbtn{transition:transform .2s ease,box-shadow .2s ease}
 .liftbtn:hover{transform:translateY(-2px) scale(1.03)}
-body.calm .liftcard,body.calm .liftbtn,body.calm .hexbtn,body.calm .trapL,body.calm .trapR{transition:none!important}
-@media (prefers-reduced-motion:reduce){.liftcard,.liftbtn,.hexbtn,.trapL,.trapR{transition:none!important}}
+body.calm .liftcard,body.calm .liftbtn,body.calm .hexbtn{transition:none!important}
+@media (prefers-reduced-motion:reduce){.liftcard,.liftbtn,.hexbtn{transition:none!important}}
 
 /* ---------- hero one-time entrance ---------- */
 .herofade{animation:fadeUp .9s ease-out both}
@@ -211,11 +208,6 @@ a.back-link{display:inline-block;font-size:16px;font-weight:700}
 .hexbtn.selected span.lbl{background:rgba(244,239,230,.95);color:#1a0f05;padding:3px 10px;border-radius:999px;text-shadow:none}
 .hexbtn.sixth-locked{filter:brightness(.82)}
 .hexcell.cell-locked:hover{animation:cellShake .45s ease-in-out 2}
-.trapL,.trapR{transform-box:fill-box;transition:transform .25s ease}
-.trapL{transform-origin:100% 100%}
-.trapR{transform-origin:0% 100%}
-.hexbtn:hover .trapL{transform:rotate(30deg)}
-.hexbtn:hover .trapR{transform:rotate(-30deg)}
 .wing-panel{flex:1 1 320px;max-width:460px;margin-top:10px;padding:26px 30px;border-radius:18px;background:rgba(19,22,58,.9);border:1px solid rgba(242,193,78,.35);display:flex;flex-direction:column;gap:10px;text-align:left}
 .wing-banner{height:56px;margin:-26px -30px 8px;border-radius:18px 18px 0 0}
 .wing-panel h3{font-family:'Nunito','Segoe UI',sans-serif;font-weight:800;font-size:22px;color:var(--gold)}

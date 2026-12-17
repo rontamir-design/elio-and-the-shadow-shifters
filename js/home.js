@@ -88,6 +88,8 @@ function buildHoneycomb(){
     cell.className = 'hexcell';
     cell.style.left = w.left + '%';
     cell.style.top = w.top + '%';
+    var ring = document.createElement('div');
+    ring.className = 'hexring';
     var btn = document.createElement('button');
     btn.className = 'hexbtn';
     btn.type = 'button';
@@ -99,10 +101,13 @@ function buildHoneycomb(){
     btn.innerHTML = '<span class="lbl">' + w.short + '</span>';
     btn.addEventListener('click', function(){
       board.querySelectorAll('.hexbtn').forEach(function(b){ b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); });
+      board.querySelectorAll('.hexring').forEach(function(r){ r.classList.remove('on'); });
       btn.classList.add('selected');
       btn.setAttribute('aria-pressed','true');
+      ring.classList.add('on');
       showWing(w);
     });
+    cell.appendChild(ring);
     cell.appendChild(btn);
     board.appendChild(cell);
   });

@@ -201,9 +201,9 @@ a.back-link{display:inline-block;font-size:16px;font-weight:700}
 .hive-board{position:relative;flex:1 1 440px;max-width:460px;width:100%;aspect-ratio:1/0.95}
 .hexcell{position:absolute;width:34%;aspect-ratio:1/0.86;transform:translate(-50%,-50%)}
 .hexbtn{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:none;cursor:pointer;font-family:inherit;font-size:clamp(12px,2.6vw,15px);font-weight:700;line-height:1.2;color:var(--ink);text-shadow:0 1px 3px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;transition:transform .2s ease,filter .2s ease}
-.hexbtn:hover{transform:scale(1.06) translateY(-3px);z-index:2;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
-.hexbtn.selected{transform:scale(1.08);z-index:3;filter:drop-shadow(0 0 9px rgba(244,239,230,.65)) drop-shadow(0 6px 12px rgba(0,0,0,.35))}
-.hexbtn.selected:hover{transform:scale(1.1) translateY(-3px);filter:drop-shadow(0 0 9px rgba(244,239,230,.65)) drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.hexbtn:hover{transform:translateY(-4px);z-index:2;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.hexbtn.selected{z-index:3;filter:drop-shadow(0 0 9px rgba(244,239,230,.65)) drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.hexbtn.selected:hover{transform:translateY(-4px);filter:drop-shadow(0 0 9px rgba(244,239,230,.65)) drop-shadow(0 12px 18px rgba(0,0,0,.45))}
 .hexbtn span.lbl{background:rgba(0,0,0,0);transition:background .2s ease}
 .hexbtn.selected span.lbl{background:rgba(244,239,230,.95);color:#1a0f05;padding:3px 10px;border-radius:999px;text-shadow:none}
 .hexbtn.sixth-locked{filter:brightness(.82)}

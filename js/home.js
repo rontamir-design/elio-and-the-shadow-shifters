@@ -79,16 +79,6 @@ var WINGS = [
     blurb:'At the heart of the Honeycomb lies a great hexagonal field, its grass the darkest green you’ve ever seen. Shadow practice happens here, and on the longest winter nights the older Talonnors cast their Shadow Beasts together under the moon. Tap any wing to step inside.' }
 ];
 
-var WING_SVG = {
-  hub: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><circle cx="76" cy="18" r="7" fill="#f4efe6" opacity=".9"></circle><circle cx="78.2" cy="15.4" r="5.8" fill="#2f6a23"></circle><g fill="#ffffff"><circle cx="24" cy="16" r="1.3"></circle><circle cx="34" cy="23" r="1"></circle><circle cx="20" cy="27" r=".9"></circle></g></svg>',
-  prime: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g fill="#e6a92e"><path transform="translate(50 16)" d="M0 -7 C1.6 -2.2 2.2 -1.6 7 0 C2.2 1.6 1.6 2.2 0 7 C-1.6 2.2 -2.2 1.6 -7 0 C-2.2 -1.6 -1.6 -2.2 0 -7Z"></path><path transform="translate(34 22) scale(.6)" d="M0 -7 C1.6 -2.2 2.2 -1.6 7 0 C2.2 1.6 1.6 2.2 0 7 C-1.6 2.2 -2.2 1.6 -7 0 C-2.2 -1.6 -1.6 -2.2 0 -7Z"></path><path transform="translate(66 22) scale(.6)" d="M0 -7 C1.6 -2.2 2.2 -1.6 7 0 C2.2 1.6 1.6 2.2 0 7 C-1.6 2.2 -2.2 1.6 -7 0 C-2.2 -1.6 -1.6 -2.2 0 -7Z"></path></g></svg>',
-  shadows: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><line x1="50" y1="8" x2="50" y2="34" stroke="#9aa0b8" stroke-width="2"></line><path d="M50 10 L73 17.5 L50 25 Z" fill="#f2c14e"></path></svg>',
-  meditation: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><rect x="34" y="18" width="5" height="15" rx="2" fill="#e8d3a8"></rect><circle class="anim flick" cx="36.5" cy="15" r="3" fill="#ffd27a"></circle><rect x="47.5" y="11" width="5" height="22" rx="2" fill="#e8d3a8"></rect><circle class="anim flick" style="animation-delay:-.7s" cx="50" cy="8" r="3.4" fill="#ffd27a"></circle><rect x="61" y="20" width="5" height="13" rx="2" fill="#e8d3a8"></rect><circle class="anim flick" style="animation-delay:-1.4s" cx="63.5" cy="17" r="2.8" fill="#ffd27a"></circle></svg>',
-  greenhouse: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g transform="translate(50 18) scale(.8)"><path d="M0 -2 C0 -14 0 -18 0 -23" stroke="#1f6e33" stroke-width="2.4" fill="none"></path><path d="M0 -2 C0 -14 -11 -16 -15 -23 C-6 -20 0 -13 0 -5 Z" fill="#2f9a4c"></path><path d="M0 -2 C0 -14 11 -16 15 -23 C6 -20 0 -13 0 -5 Z" fill="#3cb85c"></path><path d="M-9 5 H9 L7 19 H-7 Z" fill="#a0522d"></path><rect x="-10.5" y="2" width="21" height="4.5" rx="1.8" fill="#8a4424"></rect></g></svg>',
-  research: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><circle class="anim flick" cx="50" cy="18" r="3.2" fill="rgba(255,214,110,.6)"></circle><g transform="translate(50 24)"><circle cx="-2" cy="-2" r="8.5" fill="none" stroke="#2c3247" stroke-width="3.2"></circle><line x1="4" y1="4" x2="11" y2="11" stroke="#2c3247" stroke-width="3.6" stroke-linecap="round"></line></g></svg>',
-  sixth: '<svg viewBox="0 0 100 86" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g transform="translate(50 17)"><path d="M-5.5 -2 v-4.5 a5.5 5.5 0 0 1 11 0 v4.5" fill="none" stroke="#c3c6d3" stroke-width="2.2"></path><rect x="-7.5" y="-2" width="15" height="11.5" rx="2" fill="#c3c6d3"></rect><circle cx="0" cy="4" r="1.6" fill="#3a3d49"></circle></g><g class="anim fog" fill="rgba(220,224,235,.18)"><ellipse cx="30" cy="67" rx="22" ry="5"></ellipse><ellipse cx="68" cy="73" rx="26" ry="5"></ellipse></g></svg>'
-};
-
 function buildHoneycomb(){
   var board = document.querySelector('[data-hive-board]');
   var panel = document.querySelector('[data-wing-panel]');
@@ -106,7 +96,7 @@ function buildHoneycomb(){
     btn.style.background = w.bg;
     if(w.ink){ btn.style.color = w.ink; btn.style.textShadow = 'none'; }
     if(w.locked){ btn.classList.add('sixth-locked'); cell.classList.add('cell-locked'); }
-    btn.innerHTML = (WING_SVG[w.id] || '') + '<span class="lbl">' + w.short + '</span>';
+    btn.innerHTML = '<span class="lbl">' + w.short + '</span>';
     btn.addEventListener('click', function(){
       board.querySelectorAll('.hexbtn').forEach(function(b){ b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); });
       btn.classList.add('selected');
